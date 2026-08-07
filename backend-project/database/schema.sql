@@ -1,0 +1,41 @@
+CREATE DATABASE IF NOT EXISTS SIMS;
+USE SIMS;
+
+CREATE TABLE IF NOT EXISTS Users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) UNIQUE NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS Spare_Part (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  Name VARCHAR(100) NOT NULL,
+  Category VARCHAR(100) NOT NULL,
+  Quantity INT NOT NULL DEFAULT 0,
+  UnitPrice DECIMAL(10,2) NOT NULL DEFAULT 0,
+  TotalPrice DECIMAL(12,2) NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS Stock_In (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  spare_part_id INT NOT NULL,
+  StockInQuantity INT NOT NULL,
+  StockInDate DATE NOT NULL,
+  FOREIGN KEY (spare_part_id) REFERENCES Spare_Part(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS Stock_Out (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  spare_part_id INT NOT NULL,
+  StockOutQuantity INT NOT NULL,
+  StockOutUnitPrice DECIMAL(10,2) NOT NULL,
+  StockOutTotalPrice DECIMAL(12,2) NOT NULL,
+  StockOutDate DATE NOT NULL,
+  FOREIGN KEY (spare_part_id) REFERENCES Spare_Part(id) ON DELETE CASCADE
+);
+
+-- Default user: admin / Admin@123 (bcrypt hash below)
+INSERT INTO Users (username, password) VALUES
+('admin', '$2b$10$lF6UqHM9GJiS.gEbaj5EQ.sXGymoivqabxAqVYzpS1OIHW4bFEYqW')
+ON DUPLICATE KEY UPDATE username = username;
