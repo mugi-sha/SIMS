@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Build output
+dist/
+build/
+**/dist/
+**/build/
+
+# Logs & runtime
+*.log
+npm-debug.log*
+backend-run.err
+*.pid
+*.sqlite
+
+# Editor & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
